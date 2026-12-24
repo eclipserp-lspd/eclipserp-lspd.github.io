@@ -1,6 +1,6 @@
 # Felhívások: soronként egy:   Kategória | Cím | Szöveg
 # A legfrissebb legyen felül.
-FEGYVERSZÁLLÍTÁS · minta | Fegyverszállítás biztosítása | A konvoj útvonalát tartsátok szabadon.
+Lakosság | Új vezetőség a Los Santos-i Rendőr-főkapitányságon | Új vezetőséget hirdettek ki a Los Santos-i Rendőr-főkapitányságon Sebastian Voss vezetésével. A város jó szolgálatot kíván nekik! Céljuk, hogy összefogják a rendőrséget, és újra rendet teremtsenek a városban.
 PÉNZSZÁLLÍTÁS · minta | Pénzszállító kísérése | A kísérés ideje alatt a szállítmány megközelítése tilos.
 LEFOGLALT TÁROLÓ · minta | Lefoglalt tároló elszállítása | A helyszínt lezárjuk, kerüljétek a környéket.
 LAKOSSÁG · minta | Lakossági felhívás | Gyanús tevékenységet jelentsetek a rendőrségnek.
