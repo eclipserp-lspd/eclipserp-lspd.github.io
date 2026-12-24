@@ -1,0 +1,89 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los Santos Police Department · Eclipse RP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--n:#08152f;--n2:#0f2250;--g:#e2b84b;--p:#f3f5f9;--t:#1b2338}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:17px/1.55 'Source Sans 3',system-ui,sans-serif;background:var(--p);color:var(--t)}
+h1,h2,h3,.o{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;line-height:1.15}
+.w{max-width:1120px;margin:auto;padding:0 20px}
+header{background:var(--n);border-bottom:3px solid var(--g);position:sticky;top:0;z-index:5}
+header .w{display:flex;align-items:center;gap:14px;min-height:68px;flex-wrap:wrap}
+header img{width:48px}header b{color:#fff;font-size:20px}
+nav{margin-left:auto;display:flex;flex-wrap:wrap}nav a{color:#cfd8ee;text-decoration:none;padding:8px 12px}nav a:hover{color:var(--g)}
+.btn{display:inline-block;background:var(--g);color:var(--n);padding:11px 22px;text-decoration:none;border:2px solid var(--g);font-weight:600}
+.btn.l{background:transparent;color:#fff}
+.hero{background:radial-gradient(circle at 78% 45%,#1d3b7c,var(--n) 62%);color:#fff;padding:70px 0}
+.hero .w{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,66px)}.hero .o{color:var(--g);font-size:22px;margin:14px 0 20px}
+.hero p{max-width:520px;color:#cfd8ee;margin-bottom:28px}.hero img{width:100%;max-width:340px;justify-self:center}
+.alert{background:var(--n2);color:#fff;padding:14px 0;border-top:1px solid #ffffff22}
+.alert .w{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.lv{display:flex;gap:4px}.lv i{width:42px;height:10px;background:#2b3c66}.lv i:nth-child(1){background:#38a169}.lv i:nth-child(2){background:#ecc94b}
+section{padding:58px 0}h2{font-size:32px;margin-bottom:26px;border-left:6px solid var(--g);padding-left:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border-top:4px solid var(--n2);padding:20px;box-shadow:0 2px 10px #0001}
+.card small{color:#8a6a12;font-weight:600}.card h3{font-size:20px;margin:6px 0 8px}
+.dark{background:var(--n);color:#fff}
+.rank{background:var(--n2);padding:20px;border-bottom:3px solid var(--g)}.rank h3{color:var(--g);margin-bottom:8px}.rank ul{list-style:none;padding:0}
+footer{background:#050d1f;color:#9aa7c4;padding:30px 0;font-size:15px}footer .w{display:flex;gap:20px;align-items:center;flex-wrap:wrap}footer img{width:86px}
+@media(max-width:720px){header{position:static}nav{margin:0 0 8px}.hero .w{grid-template-columns:1fr}.hero img{max-width:220px;grid-row:1}}
+#rangok .grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+
+.bar{height:5px;background:linear-gradient(90deg,#e5243b 0 25%,#1e63ff 25% 50%,#e5243b 50% 75%,#1e63ff 75%);background-size:200px 100%;animation:siren .9s linear infinite}
+@keyframes siren{to{background-position:200px 0}}
+#prog{position:fixed;left:0;top:0;height:3px;width:0;background:var(--g);z-index:9}
+.hero{position:relative;overflow:hidden;padding:90px 0 130px}.hero .w{position:relative;z-index:2}
+.beam{position:absolute;width:55vw;height:55vw;border-radius:50%;top:-25vw;filter:blur(70px);opacity:0;animation:flash 3s ease-in-out infinite}
+.beam.r{left:-20vw;background:#e5243b}.beam.b{right:-20vw;background:#1e63ff;animation-delay:1.5s}
+@keyframes flash{50%{opacity:.28}}
+.city{position:absolute;left:0;bottom:0;width:100%;height:130px;fill:#050d1f;opacity:.85}
+.seal{position:relative;justify-self:center;width:100%;max-width:340px;animation:float 6s ease-in-out infinite,pop 1s both}
+.seal img{display:block;max-width:none}
+.seal:before{content:"";position:absolute;inset:-18px;border-radius:50%;background:conic-gradient(transparent,var(--g),transparent 30%,transparent 50%,var(--g),transparent 80%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 0);animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes float{50%{translate:0 -14px}}
+@keyframes pop{from{opacity:0;scale:.7}}
+.in>*{animation:up .8s both}.in>:nth-child(2){animation-delay:.15s}.in>:nth-child(3){animation-delay:.3s}.in>:nth-child(n+4){animation-delay:.45s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px #e2b84b66}
+.lv i:nth-child(2){animation:pulse 1.4s infinite}@keyframes pulse{50%{box-shadow:0 0 14px 3px #ecc94b}}
+.card,.rank{transition:transform .25s,box-shadow .25s,opacity .6s,translate .6s}
+.card:hover,.rank:hover{transform:translateY(-7px);box-shadow:0 14px 30px #0004}
+h2:after{content:"";display:block;width:70px;height:3px;background:var(--g);margin-top:8px;transition:width 1s .2s}
+.hide{opacity:0;translate:0 34px}h2.hide:after{width:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.steps b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--n);color:var(--g);font-size:20px;margin-bottom:10px}
+@media(max-width:720px){.hero .seal{max-width:220px;grid-row:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="bar"></div><div id="prog"></div><header><div class="w"><img src="pd.png" alt="LSPD logó"><b class="o">Los Santos Police Department</b>
+<nav><a href="#felhivasok">Felhívások</a><a href="#kepzesek">Képzések</a><a href="#rangok">Állomány</a><a href="#csatlakozas">Csatlakozás</a></nav></div></header>
+<div class="hero"><div class="beam r"></div><div class="beam b"></div><svg class="city" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160V110H60V70H110V120H160V50H200V30H230V95H300V75H360V125H420V40H470V100H540V60H600V115H660V20H700V90H770V65H830V130H890V45H950V105H1010V80H1070V120H1130V55H1200V160Z"/></svg><div class="w"><div class="in"><h1>Los Santos Police Department</h1><div class="o">To Protect and to Serve</div>
+<p>Los Santos rendőrsége. Járőrszolgálat, nyomozás és közbiztonság a város minden lakójáért.</p>
+<a class="btn" href="#csatlakozas">Jelentkezés</a> <a class="btn l" href="#felhivasok">Aktuális felhívások</a></div><div class="seal"><img src="pd.png" alt=""></div></div></div>
+<div class="alert"><div class="w"><span class="o">Készültségi fokozat</span><div class="lv"><i></i><i></i><i></i><i></i></div><b>2 · Fokozott</b></div></div>
+<section id="felhivasok"><div class="w"><h2>Felhívások</h2><div class="grid">
+<article class="card"><small>FEGYVERSZÁLLÍTÁS · minta</small><h3>Fegyverszállítás biztosítása</h3><p>A konvoj útvonalát tartsátok szabadon. Az útvonalat és az időpontot a tagi portálon találjátok.</p></article>
+<article class="card"><small>PÉNZSZÁLLÍTÁS · minta</small><h3>Pénzszállító kísérése</h3><p>A kísérés ideje alatt a szállítmány megközelítése tilos.</p></article>
+<article class="card"><small>LEFOGLALT TÁROLÓ · minta</small><h3>Lefoglalt tároló elszállítása</h3><p>A helyszínt lezárjuk. Kérjük, kerüljétek a környéket.</p></article>
+<article class="card"><small>LAKOSSÁG · minta</small><h3>Lakossági felhívás</h3><p>Gyanús tevékenységet jelentsetek a rendőrségnek.</p></article></div></div></section>
+<section id="kepzesek" style="padding-top:0"><div class="w"><h2>Képzések</h2><div class="grid">
+<article class="card"><small>ALAPKÉPZÉS · minta</small><h3>Rookie akadémia</h3><p>Szabályzat, rádiózás, intézkedési alapok.</p></article>
+<article class="card"><small>TOVÁBBKÉPZÉS · minta</small><h3>Járművezetés és üldözés</h3><p>Biztonságos vezetés és egységek összehangolása.</p></article></div></div></section>
+<section class="dark" id="rangok"><div class="w"><h2>Rendfokozatok</h2><div class="grid">
+<div class="rank"><h3>Vezetőség</h3><ul><li>Chief of Police</li><li>Assistant Chief</li></ul></div>
+<div class="rank"><h3>Parancsnokság</h3><ul><li>Deputy Chief</li><li>Commander</li><li>Police Captain</li></ul></div>
+<div class="rank"><h3>Tiszt</h3><ul><li>Lieutenant</li></ul></div>
+<div class="rank"><h3>Altisztek</h3><ul><li>Sergeant II</li><li>Sergeant I</li></ul></div>
+<div class="rank"><h3>Közrendőrök</h3><ul><li>Police Officer III</li><li>Police Officer II</li><li>Police Officer I</li><li>Rookie (újonc)</li></ul></div></div></div></section>
+<section id="csatlakozas"><div class="w"><h2>Csatlakozás</h2><div class="steps">
+<div class="card"><b>1</b><h3>Jelentkezés a kapitányságon</h3><p>Gyere be a rendőrkapitányságra, és jelezd a vezetőségnek, hogy csatlakozni szeretnél.</p></div>
+<div class="card"><b>2</b><h3>Meghallgatás</h3><p>A vezetőség meghív egy személyes beszélgetésre.</p></div>
+<div class="card"><b>3</b><h3>Rookie</h3><p>Sikeres meghallgatás után újoncként kezded a szolgálatot.</p></div></div></div></section>
+<footer><div class="w"><img src="eclipse.png" alt="Eclipse Roleplay"><p>Az Eclipse Roleplay szerver szerepjátékos frakcióoldala.<br>Nem valódi rendvédelmi szerv.</p></div></footer>
+<script>
+if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('hide');o.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('h2,.card,.rank').forEach(el=>{el.classList.add('hide');o.observe(el)})}
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%'},{passive:true})
+</script></body></html>
