@@ -1,6 +1,7 @@
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Los Santos Police Department · Eclipse RP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap">
 <style>
 :root{--n:#08152f;--n2:#0f2250;--g:#e2b84b;--p:#f3f5f9;--t:#1b2338}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
@@ -63,6 +64,27 @@ h2:after{content:"";display:block;width:70px;height:3px;background:var(--g);marg
 .card:hover{box-shadow:0 14px 30px #000a}
 .steps b{background:var(--g);color:var(--n)}
 .dark{background:#060c1c}
+/* modern */
+body{font-family:Manrope,system-ui,sans-serif;background:#070d1d}
+h1,h2,h3,.o{font-family:Sora,system-ui,sans-serif;letter-spacing:0}
+body:before{content:"";position:fixed;inset:-30%;z-index:-1;background:radial-gradient(40% 35% at 20% 30%,#1e4fd633,transparent 70%),radial-gradient(35% 30% at 80% 70%,#e2b84b1f,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,-6%) scale(1.1)}}
+header{background:#08152fb3;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff17}
+nav a{border-radius:99px;transition:background .25s,color .25s}nav a:hover,nav a.cur{background:#ffffff14;color:var(--g)}
+nav a[href="portal.html"]{background:var(--g);color:var(--n);font-weight:700}
+.hero h1{font-size:clamp(34px,5.4vw,62px);font-weight:800;background:linear-gradient(100deg,#fff 30%,#f4d67c 50%,#fff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.in>h1{animation:up .8s both,shine 7s linear infinite}@keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
+.btn{border-radius:99px;position:relative;overflow:hidden;font-weight:700}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:#ffffff66;transform:skewX(-20deg);animation:sweep 3.5s infinite}
+@keyframes sweep{60%,100%{left:130%}}
+.card,.rank{position:relative;overflow:hidden;border-radius:18px;border:1px solid #ffffff14;background:linear-gradient(160deg,#152651cc,#0d1833cc)}
+.card:before,.rank:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(220px circle at var(--mx,-300px) var(--my,-300px),#e2b84b2e,transparent 70%)}
+.card:hover,.rank:hover{border-color:#e2b84b80}
+#tagok article{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;animation:up .6s both}
+#tagok article:before{z-index:0}
+#tagok article .av{grid-row:1/span 3;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 16px Sora,system-ui,sans-serif;color:var(--n);background:linear-gradient(135deg,#f4d67c,#b8861f)}
+#tagok h3{font-size:16px;margin:2px 0}
+.steps b{animation:ring 2.4s infinite}@keyframes ring{0%{box-shadow:0 0 0 0 #e2b84b99}70%,100%{box-shadow:0 0 0 14px #e2b84b00}}
 </style></head><body>
 <div class="bar"></div><div id="prog"></div><header><div class="w"><img src="LSPD.png" alt="LSPD logó"><b class="o">Los Santos Police Department</b>
 <nav><a href="#felhivasok">Felhívások</a><a href="#kepzesek">Képzések</a><a href="#allomany">Állomány</a><a href="#csatlakozas">Csatlakozás</a><a href="portal.html">Tagi portál</a></nav></div></header>
@@ -95,6 +117,15 @@ if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forE
 document.querySelectorAll('h2,.card,.rank').forEach(el=>{el.classList.add('hide');o.observe(el)})}
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%'},{passive:true})
 </script><script>
+(function(){
+const box=document.getElementById('tagok');
+new MutationObserver(()=>{const k=[...box.querySelectorAll('article')];if(!k.length||box.querySelector('.av'))return;
+k.forEach((a,i)=>{const n=a.querySelector('h3').textContent.split(/\s+/);const v=document.createElement('span');v.className='av';v.textContent=((n[0]||'')[0]||'')+((n[1]||'')[0]||'');a.prepend(v);a.style.animationDelay=Math.min(i*40,900)+'ms'});}).observe(box,{childList:true});
+const links=[...document.querySelectorAll('nav a[href^="#"]')];
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('cur',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'}).observe&&links.forEach(a=>{const s=document.querySelector(a.hash);s&&new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(x=>x.classList.toggle('cur',x===a))}),{rootMargin:'-40% 0px -55% 0px'}).observe(s)});
+})();
+</script>
+<script>
 const RANGOK=['chief of police','assistant chief','deputy chief','commander','police captain','lieutenant','sergeant ii','sergeant i','police officer iii','police officer ii','police officer i','rookie'];
 const sorok=f=>fetch(f+'?t='+Date.now()).then(r=>r.ok?r.text():'').then(t=>t.split('\n').map(l=>l.trim()).filter(l=>l&&l[0]!=='#')).catch(()=>[]);
 const el=(tag,txt,par)=>{const e=document.createElement(tag);e.textContent=txt;if(par)par.appendChild(e);return e};
@@ -107,4 +138,10 @@ sorok('kepzesek.txt').then(l=>kartyak(document.querySelector('#kepzesek .grid'),
 sorok('keszultseg.txt').then(l=>{const n=+l[0];if(!(n>=1&&n<=4))return;
 document.querySelectorAll('.lv i').forEach((i,x)=>{i.style.background=x<n?['#38a169','#ecc94b','#ed8936','#e53e3e'][x]:'#2b3c66';i.style.animation=x===n-1?'pulse 1.4s infinite':'none'});
 document.querySelector('.alert b').textContent=n+' · '+['Normál','Fokozott','Magas','Riadó'][n-1]})
-</script></body></html>
+</script><script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.card,.rank');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+})();
+</script>
+</body></html>

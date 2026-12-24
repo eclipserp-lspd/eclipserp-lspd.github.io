@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <script src="firebase-config.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap">
 <style>
 :root{--ink:#0a1226;--ink2:#111d3d;--ink3:#1a2a52;--red:#c99a2e;--red2:#a87f1f;--gold:#e2b84b;--green:#2f9a5d;--blue:#3b82f6;--text:#e9ecf1;--muted:#9fabc6;--line:#27375f;
 --head:"Barlow Condensed","Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
@@ -84,6 +85,36 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 @media(max-width:560px){.who{display:none}.logo small{display:none}.topin{gap:10px}}
 .crest{display:inline-block;aspect-ratio:1;background:url("LSPD.png") center/contain no-repeat}
 .btn,.tab.cur,.pill.v{color:#08152f}.btn.o{color:#fff}.btn.g{color:#fff}
+/* modern */
+:root{--head:Sora,system-ui,sans-serif;--body:Manrope,system-ui,sans-serif}
+body{background:#070d1d}
+body:before{content:"";position:fixed;inset:-30%;z-index:-1;background:radial-gradient(38% 32% at 18% 25%,#1e4fd640,transparent 70%),radial-gradient(34% 30% at 82% 75%,#e2b84b24,transparent 70%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(9%,-7%) scale(1.12)}}
+h1,h2,.logo,.tab,.btn{letter-spacing:0}
+h1{font-size:clamp(26px,5vw,38px)}h2{font-size:18px}.btn{font-size:14px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0007}.btn:active{transform:scale(.97)}
+.btn.big{font-size:18px}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:36px;left:-60px;background:#ffffff55;transform:skewX(-20deg);transition:left .5s}.btn:hover:after{left:130%}
+.top{background:#08152fb3;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff17}
+.tab{transition:background .25s,transform .2s;font-size:13px}.tab:hover{transform:translateY(-2px)}
+.tab.cur{background:linear-gradient(135deg,#f4d67c,#b8861f)}
+.card{position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(160deg,#152651cc,#0d1833cc);border:1px solid #ffffff14;transition:transform .25s,border-color .25s}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--mx,-300px) var(--my,-300px),#e2b84b26,transparent 70%)}
+.card:hover{border-color:#e2b84b66}.grid>.card:hover{transform:translateY(-5px)}
+.row{transition:background .2s,padding .2s}.row:hover{background:#ffffff08;padding-left:8px;padding-right:8px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px #e2b84b2b;outline:0}
+.stat{color:var(--gold)}
+.login{animation:in .7s cubic-bezier(.2,.9,.3,1.2) both}.login .crest{animation:float 4s ease-in-out infinite;filter:drop-shadow(0 0 22px #e2b84b55)}
+.enter>*,.enter .grid>*{animation:in .55s both}
+.enter>:nth-child(3),.enter .grid>:nth-child(2){animation-delay:.08s}.enter>:nth-child(4),.enter .grid>:nth-child(3){animation-delay:.16s}.enter>:nth-child(n+5),.enter .grid>:nth-child(n+4){animation-delay:.24s}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,20px)}}
+@keyframes in{from{opacity:0;transform:translateY(22px) scale(.98)}}
+@keyframes float{50%{transform:translateY(-9px)}}
+.toast{animation:toastin .35s both}
+.bigt{font-variant-numeric:tabular-nums}
+.card:has([data-act=shiftend].big){border-color:#2f9a5d;animation:on 2s infinite}
+@keyframes on{0%{box-shadow:0 0 0 0 #2f9a5d99}70%,100%{box-shadow:0 0 0 16px #2f9a5d00}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -96,7 +127,7 @@ var CFG=window.FIREBASE_CONFIG,DEMO=!(CFG&&CFG.apiKey&&CFG.projectId);
 var RANKS=['Rookie','Police Officer I','Police Officer II','Police Officer III','Sergeant I','Sergeant II','Lieutenant','Police Captain','Commander','Deputy Chief','Assistant Chief','Chief Of Police'];
 var GROUPS=[['Vezetőség',['Assistant Chief','Chief Of Police']],['Parancsnokság',['Police Captain','Commander','Deputy Chief']],['Tiszt',['Lieutenant']],['Altisztek',['Sergeant I','Sergeant II']],['Közrendőrök',['Rookie','Police Officer I','Police Officer II','Police Officer III']]];
 var EXAMS=['Rookie vizsga','Police Officer előléptetési vizsga','Sergeant vizsga','Járművezetői vizsga'];
-var TABS=[['szolgalat','Szolgálat'],['allomany','Állomány'],['vizsgak','Vizsgák'],['oktatas','Oktatási napló'],['hr','HR'],['infok','Infók'],['hetdolgozoja','A hét dolgozója'],['tagok','Tagok kezelése','admin']];
+var TABS=[['szolgalat','Szolgálat'],['allomany','Állomány'],['vizsgak','Vizsgák'],['oktatas','Kiképzési napló'],['hr','HR'],['infok','Infók'],['hetdolgozoja','A hét dolgozója'],['tagok','Tagok kezelése','admin']];
 
 /* ---------- segédek ---------- */
 function $(id){return document.getElementById(id)}
@@ -212,7 +243,7 @@ function frame(){
 function go(){
  var h=(location.hash||'').replace('#','');
  if(!TABS.some(function(x){return x[0]===h&&(!x[2]||isAdmin())}))h='szolgalat';
- tab=h;frame();
+ tab=h;frame();$('view').classList.add('enter');clearTimeout(window.__et);window.__et=setTimeout(function(){var w=$('view');if(w)w.classList.remove('enter')},1400);
  if(timer){clearInterval(timer);timer=null}
  var v=$('view');v.innerHTML='<p class="empty">Betöltés…</p>';
  (VIEWS[tab]||VIEWS.szolgalat)(v).catch(function(e){v.innerHTML='<div class="err">'+esc(errMsg(e))+'</div>'});
@@ -248,7 +279,7 @@ VIEWS.allomany=function(v){
   GROUPS.forEach(function(g){
    var m=us.filter(function(u){return g[1].indexOf(u.rank)>=0}).sort(function(a,b){return g[1].indexOf(b.rank)-g[1].indexOf(a.rank)||a.name.localeCompare(b.name,'hu')});
    if(!m.length)return;
-   h+='<div class="grp"><h2 style="margin-top:22px">'+g[0]+' <span class="lab">('+m.length+')</span></h2><div class="grid">'+m.map(function(u){return '<div class="card mc" data-s="'+esc((u.name+' '+u.rank+' '+u.titles).toLowerCase())+'"><div class="pr"><span class="av" style="--h:'+hue(u.name)+'">'+ini(u.name)+'</span><div><b>'+esc(u.name)+'</b><div class="m" style="color:var(--muted);font-size:14px">'+esc(rk(u.rank))+'</div></div></div><div style="margin-top:8px">'+pills(u.titles)+(u.oktato?'<span class="pill">Oktató</span>':'')+(u.vizsgabiztos?'<span class="pill">Vizsgabiztos</span>':'')+'</div>'+(u.mentor?'<div class="note" style="margin-top:6px">Mentor: '+esc(u.mentor)+'</div>':'')+(u.joined?'<div class="note" style="margin:2px 0 0">Belépett: '+esc(u.joined)+'</div>':'')+'</div>'}).join('')+'</div></div>';
+   h+='<div class="grp"><h2 style="margin-top:22px">'+g[0]+' <span class="lab">('+m.length+')</span></h2><div class="grid">'+m.map(function(u){return '<div class="card mc" data-s="'+esc((u.name+' '+u.rank+' '+u.titles).toLowerCase())+'"><div class="pr"><span class="av" style="--h:'+hue(u.name)+'">'+ini(u.name)+'</span><div><b>'+esc(u.name)+'</b><div class="m" style="color:var(--muted);font-size:14px">'+esc(rk(u.rank))+'</div></div></div><div style="margin-top:8px">'+pills(u.titles)+(u.oktato?'<span class="pill">Kiképzőtiszt</span>':'')+(u.vizsgabiztos?'<span class="pill">Vizsgabiztos</span>':'')+'</div>'+(u.mentor?'<div class="note" style="margin-top:6px">Mentor: '+esc(u.mentor)+'</div>':'')+(u.joined?'<div class="note" style="margin:2px 0 0">Belépett: '+esc(u.joined)+'</div>':'')+'</div>'}).join('')+'</div></div>';
   });
   v.innerHTML=h;
   $('q').addEventListener('input',function(){var s=this.value.toLowerCase().trim();document.querySelectorAll('.mc').forEach(function(c){c.style.display=!s||c.getAttribute('data-s').indexOf(s)>=0?'':'none'});document.querySelectorAll('.grp').forEach(function(g){g.style.display=g.querySelector('.mc:not([style*="none"])')?'':'none'})});
@@ -268,10 +299,10 @@ VIEWS.vizsgak=function(v){
 VIEWS.oktatas=function(v){
  return DB.list('teaching').then(function(t){
   t.sort(function(a,b){return b.date-a.date});
-  var h=head('Oktatási napló','Oktatások naplózása és a tanulók haladása.');
-  if(isTeach())h+='<form class="card" data-form="teach"><h2>Új oktatás naplózása</h2><div class="two"><div><label>Téma</label><input name="title" required placeholder="pl. Intézkedési alapok"></div><div><label>Dátum</label><input name="d" type="date" value="'+today()+'" required></div></div><label>Résztvevők (vesszővel elválasztva)</label><input name="who" placeholder="pl. John Doe, Jane Roe"><div class="two"><div><label>Hiányzók száma</label><input name="abs" type="number" min="0" value="0"></div><div></div></div><label>Jegyzet</label><textarea name="note"></textarea><button class="btn" style="margin-top:12px">Naplózás</button></form>';
-  else h+='<p class="note">Oktatást csak oktatók és vezetők naplózhatnak.</p>';
-  h+='<div class="card"><h2>Naplózott oktatások ('+t.length+')</h2>'+(t.length?t.map(function(x){return '<div class="row"><div><b>'+esc(x.title)+'</b><div class="m">'+fd(x.date)+' · Oktató: '+esc(x.by)+(x.who?' · Résztvevők: '+esc(x.who):'')+' · Hiányzó: '+esc(x.abs||0)+(x.note?' · '+esc(x.note):'')+'</div></div>'+(isAdmin()||x.uid===me.id?'<button class="btn o s" data-act="tdel" data-id="'+x.id+'">Törlés</button>':'')+'</div>'}).join(''):'<div class="empty">Még nincs naplózott oktatás.</div>')+'</div>';
+  var h=head('Kiképzési napló','Kiképzések naplózása és a tanulók haladása.');
+  if(isTeach())h+='<form class="card" data-form="teach"><h2>Új kiképzés naplózása</h2><div class="two"><div><label>Téma</label><input name="title" required placeholder="pl. Intézkedési alapok"></div><div><label>Dátum</label><input name="d" type="date" value="'+today()+'" required></div></div><label>Résztvevők (vesszővel elválasztva)</label><input name="who" placeholder="pl. John Doe, Jane Roe"><div class="two"><div><label>Hiányzók száma</label><input name="abs" type="number" min="0" value="0"></div><div></div></div><label>Jegyzet</label><textarea name="note"></textarea><button class="btn" style="margin-top:12px">Naplózás</button></form>';
+  else h+='<p class="note">Kiképzést csak kiképzőtisztek és vezetők naplózhatnak.</p>';
+  h+='<div class="card"><h2>Naplózott kiképzések ('+t.length+')</h2>'+(t.length?t.map(function(x){return '<div class="row"><div><b>'+esc(x.title)+'</b><div class="m">'+fd(x.date)+' · Kiképzőtiszt: '+esc(x.by)+(x.who?' · Résztvevők: '+esc(x.who):'')+' · Hiányzó: '+esc(x.abs||0)+(x.note?' · '+esc(x.note):'')+'</div></div>'+(isAdmin()||x.uid===me.id?'<button class="btn o s" data-act="tdel" data-id="'+x.id+'">Törlés</button>':'')+'</div>'}).join(''):'<div class="empty">Még nincs naplózott kiképzés.</div>')+'</div>';
   v.innerHTML=h;
  });
 };
@@ -317,7 +348,7 @@ VIEWS.tagok=function(v){
   v.innerHTML=h;
  });
 };
-function chks(u){return '<label class="chk"><input type="checkbox" name="vezeto"'+(u.role==='vezeto'?' checked':'')+'>Admin jog (tagokat kezel, elbírál)</label><label class="chk"><input type="checkbox" name="oktato"'+(u.oktato?' checked':'')+'>Oktató</label><label class="chk"><input type="checkbox" name="vizsgabiztos"'+(u.vizsgabiztos?' checked':'')+'>Vizsgabiztos</label>'}
+function chks(u){return '<label class="chk"><input type="checkbox" name="vezeto"'+(u.role==='vezeto'?' checked':'')+'>Admin jog (tagokat kezel, elbírál)</label><label class="chk"><input type="checkbox" name="oktato"'+(u.oktato?' checked':'')+'>Kiképzőtiszt</label><label class="chk"><input type="checkbox" name="vizsgabiztos"'+(u.vizsgabiztos?' checked':'')+'>Vizsgabiztos</label>'}
 function editForm(u){
  return '<form class="card" style="background:#0a1430" data-form="medit" data-id="'+u.id+'"><div class="two"><div><label>Név</label><input name="name" value="'+esc(u.name)+'" required></div><div><label>Rendfokozat</label><select name="rank">'+RANKS.map(function(r){return '<option'+(r===u.rank?' selected':'')+'>'+r+'</option>'}).join('')+'</select></div></div><label>Beosztás</label><input name="titles" value="'+esc(u.titles)+'"><div class="two"><div><label>Mentor</label><input name="mentor" value="'+esc(u.mentor)+'"></div><div><label>Belépés</label><input name="joined" type="date" value="'+esc(u.joined)+'"></div></div>'+chks(u)+'<label class="chk"><input type="checkbox" name="active"'+(u.active?' checked':'')+'>Aktív</label><button class="btn s">Mentés</button> <button type="button" class="btn o s" data-act="medit" data-id="'+u.id+'">Mégse</button></form>';
 }
@@ -348,7 +379,7 @@ document.addEventListener('submit',function(ev){
  if(k==='login'){DB.signIn(g('u'),fd_.get('p')).then(loadMe).catch(function(e){btn.disabled=false;showLogin(errMsg(e))});return}
  if(k==='setup'){DB.setupFirst(g('u'),fd_.get('p'),{username:norm(g('u')),name:g('name'),rank:g('rank'),role:'vezeto',titles:g('titles'),mentor:'',joined:today(),active:true,oktato:false,vizsgabiztos:false},g('code')).then(loadMe).catch(function(e){showLogin(errMsg(e),true)});return}
  if(k==='exam'){DB.add('exams',{uid:me.id,name:me.name,type:g('type'),note:g('note'),status:'Függőben',created:Date.now()}).then(ok('Jelentkezés elküldve')).catch(fail)}
- else if(k==='teach'){DB.add('teaching',{uid:me.id,by:me.name,title:g('title'),date:new Date(g('d')+'T12:00:00').getTime(),who:g('who'),abs:parseInt(g('abs'),10)||0,note:g('note')}).then(ok('Oktatás naplózva')).catch(fail)}
+ else if(k==='teach'){DB.add('teaching',{uid:me.id,by:me.name,title:g('title'),date:new Date(g('d')+'T12:00:00').getTime(),who:g('who'),abs:parseInt(g('abs'),10)||0,note:g('note')}).then(ok('Kiképzés naplózva')).catch(fail)}
  else if(k==='leave'){if(g('to')<g('from')){fail({message:'A vége nem lehet a kezdete előtt.'});return}DB.add('leave',{uid:me.id,name:me.name,from:g('from'),to:g('to'),why:g('why'),status:'Függőben',created:Date.now()}).then(ok('Kérelem beküldve')).catch(fail)}
  else if(k==='pw'){DB.changePassword(fd_.get('o'),fd_.get('n')).then(function(){f.reset();if(btn)btn.disabled=false;toast('Jelszó módosítva')}).catch(fail)}
  else if(k==='info'){DB.add('info',{title:g('title'),text:g('text'),date:Date.now(),author:me.name}).then(ok('Közzétéve')).catch(fail)}
@@ -365,6 +396,12 @@ window.addEventListener('hashchange',function(){if(me)go()});
 app().innerHTML='<p class="empty" style="padding:40px;text-align:center">Betöltés…</p>';
 DB.init().then(function(){var u=DB.me();if(u)loadMe(u);else showLogin('',false)}).catch(function(e){app().innerHTML='<div class="login"><div class="card"><div class="err">Nem sikerült csatlakozni az adatbázishoz: '+esc(errMsg(e))+'</div></div></div>'});
 window.__portal={DB:DB,demo:DEMO};
+})();
+</script>
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.card,.rank');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 })();
 </script>
 </body>
