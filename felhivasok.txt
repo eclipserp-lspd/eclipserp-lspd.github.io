@@ -1,0 +1,6 @@
+# Felhívások: soronként egy:   Kategória | Cím | Szöveg
+# A legfrissebb legyen felül.
+FEGYVERSZÁLLÍTÁS · minta | Fegyverszállítás biztosítása | A konvoj útvonalát tartsátok szabadon.
+PÉNZSZÁLLÍTÁS · minta | Pénzszállító kísérése | A kísérés ideje alatt a szállítmány megközelítése tilos.
+LEFOGLALT TÁROLÓ · minta | Lefoglalt tároló elszállítása | A helyszínt lezárjuk, kerüljétek a környéket.
+LAKOSSÁG · minta | Lakossági felhívás | Gyanús tevékenységet jelentsetek a rendőrségnek.

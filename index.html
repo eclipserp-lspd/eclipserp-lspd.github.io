@@ -58,7 +58,7 @@ h2:after{content:"";display:block;width:70px;height:3px;background:var(--g);marg
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="bar"></div><div id="prog"></div><header><div class="w"><img src="LSPD.png" alt="LSPD logó"><b class="o">Los Santos Police Department</b>
-<nav><a href="#felhivasok">Felhívások</a><a href="#kepzesek">Képzések</a><a href="#rangok">Állomány</a><a href="#csatlakozas">Csatlakozás</a></nav></div></header>
+<nav><a href="#felhivasok">Felhívások</a><a href="#kepzesek">Képzések</a><a href="#allomany">Állomány</a><a href="#csatlakozas">Csatlakozás</a></nav></div></header>
 <div class="hero"><div class="beam r"></div><div class="beam b"></div><svg class="city" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 160V110H60V70H110V120H160V50H200V30H230V95H300V75H360V125H420V40H470V100H540V60H600V115H660V20H700V90H770V65H830V130H890V45H950V105H1010V80H1070V120H1130V55H1200V160Z"/></svg><div class="w"><div class="in"><h1>Los Santos Police Department</h1><div class="o">To Protect and to Serve</div>
 <p>Los Santos rendőrsége. Járőrszolgálat, nyomozás és közbiztonság a város minden lakójáért.</p>
 <a class="btn" href="#csatlakozas">Jelentkezés</a> <a class="btn l" href="#felhivasok">Aktuális felhívások</a></div><div class="seal"><img src="LSPD.png" alt=""></div></div></div>
@@ -71,6 +71,7 @@ h2:after{content:"";display:block;width:70px;height:3px;background:var(--g);marg
 <section id="kepzesek" style="padding-top:0"><div class="w"><h2>Képzések</h2><div class="grid">
 <article class="card"><small>ALAPKÉPZÉS · minta</small><h3>Rookie akadémia</h3><p>Szabályzat, rádiózás, intézkedési alapok.</p></article>
 <article class="card"><small>TOVÁBBKÉPZÉS · minta</small><h3>Járművezetés és üldözés</h3><p>Biztonságos vezetés és egységek összehangolása.</p></article></div></div></section>
+<section id="allomany" style="padding-top:58px"><div class="w"><h2>Állomány</h2><div class="grid" id="tagok"><p>Az állomány feltöltés alatt.</p></div></div></section>
 <section class="dark" id="rangok"><div class="w"><h2>Rendfokozatok</h2><div class="grid">
 <div class="rank"><h3>Vezetőség</h3><ul><li>Chief of Police</li><li>Assistant Chief</li></ul></div>
 <div class="rank"><h3>Parancsnokság</h3><ul><li>Deputy Chief</li><li>Commander</li><li>Police Captain</li></ul></div>
@@ -86,4 +87,17 @@ h2:after{content:"";display:block;width:70px;height:3px;background:var(--g);marg
 if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('hide');o.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('h2,.card,.rank').forEach(el=>{el.classList.add('hide');o.observe(el)})}
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%'},{passive:true})
+</script><script>
+const RANGOK=['chief of police','assistant chief','deputy chief','commander','police captain','lieutenant','sergeant ii','sergeant i','police officer iii','police officer ii','police officer i','rookie'];
+const sorok=f=>fetch(f+'?t='+Date.now()).then(r=>r.ok?r.text():'').then(t=>t.split('\n').map(l=>l.trim()).filter(l=>l&&l[0]!=='#')).catch(()=>[]);
+const el=(tag,txt,par)=>{const e=document.createElement(tag);e.textContent=txt;if(par)par.appendChild(e);return e};
+function kartyak(box,lista){if(!lista.length)return;box.textContent='';lista.forEach(([a,b,c])=>{const k=el('article','',box);k.className='card';el('small',a||'',k);el('h3',b||'',k);el('p',c||'',k)})}
+const bont=l=>l.map(s=>s.split('|').map(x=>x.trim()));
+const hely=r=>{const i=RANGOK.indexOf((r||'').toLowerCase());return i<0?99:i};
+sorok('tagok.txt').then(l=>kartyak(document.getElementById('tagok'),bont(l).sort((a,b)=>hely(a[1])-hely(b[1])).map(([n,r,b])=>[r,n,b])));
+sorok('felhivasok.txt').then(l=>kartyak(document.querySelector('#felhivasok .grid'),bont(l)));
+sorok('kepzesek.txt').then(l=>kartyak(document.querySelector('#kepzesek .grid'),bont(l)));
+sorok('keszultseg.txt').then(l=>{const n=+l[0];if(!(n>=1&&n<=4))return;
+document.querySelectorAll('.lv i').forEach((i,x)=>{i.style.background=x<n?['#38a169','#ecc94b','#ed8936','#e53e3e'][x]:'#2b3c66';i.style.animation=x===n-1?'pulse 1.4s infinite':'none'});
+document.querySelector('.alert b').textContent=n+' · '+['Normál','Fokozott','Magas','Riadó'][n-1]})
 </script></body></html>

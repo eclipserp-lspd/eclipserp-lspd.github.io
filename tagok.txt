@@ -1,0 +1,38 @@
+# Állomány: soronként egy tag:   Név | rang | beosztás
+# A beosztás lehet üres. A # jellel kezdődő sorokat az oldal nem veszi figyelembe.
+# Rangok: Chief Of Police, Assistant Chief, Deputy Chief, Commander, Police Captain,
+# Lieutenant, Sergeant II, Sergeant I, Police Officer III, Police Officer II, Police Officer I, Rookie
+Sebastian Voss | Chief Of Police |
+Luke Carter | Assistant Chief |
+Hina Rin | Assistant Chief |
+Maverick Marshall | Assistant Chief |
+Russel Royce | Deputy Chief |
+Marks Hugo | Commander |
+Luis Garcia | Lieutenant |
+Spencer James | Lieutenant |
+Wesley Scott | Sergeant II |
+Daniel Loran | Sergeant II |
+Taco Rolando | Sergeant II |
+Tyson Imen | Sergeant I |
+Alexander McKenzie | Police Officer III |
+Logan Lockwood | Police Officer II |
+Ladro Donatelo | Police Officer II |
+Richard Slade | Police Officer II |
+Kaid Loran | Police Officer I |
+Nate Knccks | Police Officer I |
+Charles Oliveira | Police Officer I |
+Chris Morrison | Police Officer I |
+Chloe Serafinni | Police Officer I |
+Emily Quinn | Police Officer I |
+Felix Gallardo | Police Officer I |
+Frank Stone | Police Officer I |
+Matthew Scott | Police Officer I |
+Melody Quinn | Police Officer I |
+Noah Benet | Police Officer I |
+Noah Smith | Police Officer I |
+Patrik Gallager | Police Officer I |
+Williams Eugene | Police Officer I |
+Eric Draven | Police Officer I |
+David Walker | Police Officer I |
+Jhon Abbruzzy | Police Officer I |
+John McClane | Police Officer I |

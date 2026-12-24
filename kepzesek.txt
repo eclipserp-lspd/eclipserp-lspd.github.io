@@ -1,0 +1,3 @@
+# Képzések: soronként egy:   Típus | Cím | Leírás
+ALAPKÉPZÉS · minta | Rookie akadémia | Szabályzat, rádiózás, intézkedési alapok.
+TOVÁBBKÉPZÉS · minta | Járművezetés és üldözés | Biztonságos vezetés és egységek összehangolása.
