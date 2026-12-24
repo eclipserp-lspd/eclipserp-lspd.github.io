@@ -146,6 +146,12 @@ main{padding:6px 14px 130px}
 .grid{grid-template-columns:1fr}
 .row>.btn,.row>div:last-child .btn{min-height:40px}
 }
+@media(max-width:960px){
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.tab{min-width:0;padding:7px 2px;justify-content:center;overflow-wrap:anywhere;hyphens:auto}
+.tab:hover{transform:none}
+main{padding-bottom:180px}.toast{bottom:160px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>

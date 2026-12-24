@@ -93,7 +93,7 @@ footer .w{display:flex;gap:20px;align-items:center}footer img{width:86px}
 @keyframes spin{to{rotate:1turn}}@keyframes run{to{transform:translateX(-50%)}}
 @keyframes sweep{60%,100%{left:130%}}@keyframes ping{0%{box-shadow:0 0 0 0 #35d07f99}100%{box-shadow:0 0 0 10px #35d07f00}}
 @keyframes ring{0%{box-shadow:0 0 0 0 #e8bd5288}70%,100%{box-shadow:0 0 0 16px #e8bd5200}}
-@media(max-width:960px){
+@media(max-width:1100px){
 .brand span{font-size:13px}#menu{display:block}
 nav{position:absolute;left:0;right:0;top:66px;flex-direction:column;align-items:stretch;padding:12px;border-radius:24px;background:#0a1228;border:1px solid var(--line);box-shadow:0 24px 60px #000c;opacity:0;visibility:hidden;translate:0 -12px;transition:.3s}
 .open nav{opacity:1;visibility:visible;translate:0 0}nav a{font-size:17px;padding:13px 18px;text-align:center}
@@ -102,6 +102,9 @@ nav{position:absolute;left:0;right:0;top:66px;flex-direction:column;align-items:
 .ranks{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}
 .level{grid-template-columns:1fr;gap:12px}.tools input{margin:0;width:100%}
 #tagok{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}#tagok .card{flex-direction:column;text-align:center;gap:8px}}
+.card{min-width:0;overflow-wrap:break-word}
+.ranks h3{font-size:16px}.ranks .card{padding:20px 16px}
+@media(min-width:601px) and (max-width:1100px){.ranks{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:400px){.brand span{display:none}.ranks{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}}
 </style>
@@ -114,7 +117,6 @@ nav{position:absolute;left:0;right:0;top:66px;flex-direction:column;align-items:
 
 <div class="hero" id="top"><div class="aura r"></div><div class="aura b"></div><div class="floor"></div>
 <div class="w"><div>
-<div class="tag fade"><i></i>Eclipse Roleplay · szolgálatban</div>
 <h1><span><b>Los Santos</b></span><span><b>Police</b></span><span><b>Department</b></span></h1>
 <div class="fade"><div class="motto">To Protect and to Serve</div>
 <p class="lead">Los Santos rendőrsége. Járőrszolgálat, nyomozás és közbiztonság a város minden lakójáért.</p>
