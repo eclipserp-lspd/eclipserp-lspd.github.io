@@ -56,6 +56,13 @@ h2:after{content:"";display:block;width:70px;height:3px;background:var(--g);marg
 .steps b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--n);color:var(--g);font-size:20px;margin-bottom:10px}
 @media(max-width:720px){.hero .seal{max-width:220px;grid-row:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* sötét téma */
+:root{--p:#0a1226;--t:#dbe3f5;color-scheme:dark}
+.card{background:#111d3d;border-top-color:var(--g);box-shadow:0 2px 12px #0006}
+.card h3,h2{color:#fff}.card small{color:var(--g)}
+.card:hover{box-shadow:0 14px 30px #000a}
+.steps b{background:var(--g);color:var(--n)}
+.dark{background:#060c1c}
 </style></head><body>
 <div class="bar"></div><div id="prog"></div><header><div class="w"><img src="LSPD.png" alt="LSPD logó"><b class="o">Los Santos Police Department</b>
 <nav><a href="#felhivasok">Felhívások</a><a href="#kepzesek">Képzések</a><a href="#allomany">Állomány</a><a href="#csatlakozas">Csatlakozás</a></nav></div></header>
