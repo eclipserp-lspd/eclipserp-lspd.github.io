@@ -1,2 +1,2 @@
 # Írd át a számot: 1 = Normál, 2 = Fokozott, 3 = Magas, 4 = Riadó
-2
+1
