@@ -114,6 +114,38 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 .bigt{font-variant-numeric:tabular-nums}
 .card:has([data-act=shiftend].big){border-color:#2f9a5d;animation:on 2s infinite}
 @keyframes on{0%{box-shadow:0 0 0 0 #2f9a5d99}70%,100%{box-shadow:0 0 0 16px #2f9a5d00}}
+/* 2.0 elrendezés */
+.tab{display:flex;align-items:center;gap:10px}
+.tab svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.cur svg{animation:bounce .5s}
+@keyframes bounce{40%{transform:translateY(-5px) scale(1.15)}}
+.login .card{padding:34px 28px;box-shadow:0 30px 80px #000a}
+.login .card:after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,#ff3b52,#e8b43c,#2f6bff,#ff3b52);background-size:200% 100%;animation:line 3s linear infinite}
+@keyframes line{to{background-position:200% 0}}
+@media(min-width:961px){
+.top{position:fixed;left:14px;top:14px;bottom:14px;width:250px;border:1px solid #ffffff17;border-radius:26px;display:flex;flex-direction:column;overflow:hidden}
+.topin{display:grid;grid-template-columns:auto 1fr;padding:18px;width:100%}
+.topin .sp{display:none}
+.topin .who{grid-column:1/-1;text-align:left;margin-top:10px;padding:12px;border-radius:16px;background:#ffffff0a}
+.topin>.btn{grid-column:1/-1}
+.tabs{flex-direction:column;width:100%;overflow-y:auto;padding:6px 12px 14px}
+.tab{padding:12px 14px;border-radius:14px;background:transparent}
+.tab:hover{background:#ffffff0d;transform:translateX(5px)}
+.tab.cur:hover{background:linear-gradient(135deg,#f4d67c,#b8861f)}
+.top~main{margin-left:278px;max-width:none;padding:14px 30px 60px}
+.top~main>*{max-width:1100px;margin-left:auto;margin-right:auto}
+body:has(.top) .demo{margin-left:278px}
+}
+@media(max-width:960px){
+.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:#08152ff5}
+.tabs{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;padding:8px;gap:4px;border-radius:22px;background:#0b1531f7;border:1px solid #ffffff1c;box-shadow:0 16px 40px #000c}
+.tab{flex:1 0 74px;flex-direction:column;gap:3px;padding:8px 4px;border-radius:16px;background:transparent;font-size:10px;text-align:center;white-space:normal;line-height:1.15;text-transform:none}
+.tab svg{width:22px;height:22px}
+main{padding:6px 14px 130px}
+.toast{bottom:110px}
+.grid{grid-template-columns:1fr}
+.row>.btn,.row>div:last-child .btn{min-height:40px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -235,15 +267,16 @@ function loadMe(uid){
 }
 
 /* ---------- keret ---------- */
+var ICON={szolgalat:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',allomany:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3 3 0 010 6M18 14c2.5.7 3.5 3 3.5 6"/>',vizsgak:'<path d="M6 3h9l4 4v14H6zM9 14l2 2 4-5"/>',oktatas:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5"/>',hr:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',infok:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',hetdolgozoja:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',tagok:'<circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-7 7-7M17 14v7M13.5 17.5h7"/>'};
 function frame(){
- var t=TABS.filter(function(x){return !x[2]||isAdmin()}).map(function(x){return '<a class="tab'+(x[0]===tab?' cur':'')+'" href="#'+x[0]+'">'+x[1]+'</a>'}).join('');
+ var t=TABS.filter(function(x){return !x[2]||isAdmin()}).map(function(x){return '<a class="tab'+(x[0]===tab?' cur':'')+'" href="#'+x[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[x[0]]+'</svg><span>'+x[1]+'</span></a>'}).join('');
  app().innerHTML=(DEMO?'<div class="demo">DEMÓ MÓD: az adatok csak ezen az eszközön vannak, még nincs élő adatbázis.</div>':'')+
  '<div class="top"><div class="topin"><span class="crest"></span><div class="logo">LSPD<small>Eclipse Roleplay</small></div><span class="sp"></span><div class="who"><b>'+esc(me.name)+'</b>'+esc(rk(me.rank))+'</div><button class="btn o s" data-act="logout">Kilépés</button></div><nav class="tabs">'+t+'</nav></div><main id="view"></main>';
 }
 function go(){
  var h=(location.hash||'').replace('#','');
  if(!TABS.some(function(x){return x[0]===h&&(!x[2]||isAdmin())}))h='szolgalat';
- tab=h;frame();$('view').classList.add('enter');clearTimeout(window.__et);window.__et=setTimeout(function(){var w=$('view');if(w)w.classList.remove('enter')},1400);
+ tab=h;frame();var at=document.querySelector('.tab.cur');if(at)at.scrollIntoView({inline:'center',block:'nearest'});$('view').classList.add('enter');clearTimeout(window.__et);window.__et=setTimeout(function(){var w=$('view');if(w)w.classList.remove('enter')},1400);
  if(timer){clearInterval(timer);timer=null}
  var v=$('view');v.innerHTML='<p class="empty">Betöltés…</p>';
  (VIEWS[tab]||VIEWS.szolgalat)(v).catch(function(e){v.innerHTML='<div class="err">'+esc(errMsg(e))+'</div>'});
