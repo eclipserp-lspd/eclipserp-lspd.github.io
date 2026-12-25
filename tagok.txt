@@ -34,5 +34,7 @@ Patrik Gallager | Police Officer I |
 Williams Eugene | Police Officer I |
 Eric Draven | Police Officer I |
 David Walker | Police Officer I |
-Jhon Abbruzzy | Police Officer I |
 John McClane | Police Officer I |
+Dave Johnson | Rookie |
+John Abruzzy | Rookie |
+
